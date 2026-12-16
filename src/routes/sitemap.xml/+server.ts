@@ -6,12 +6,13 @@ export const prerender = true;
 const siteUrl = "https://sv-efferd.pages.dev";
 const lastModified = "2026-11-22T09:49:57+00:00";
 
-const pages = [
+const pages: { pathname: string; priority: string; includeLastModified?: boolean }[] = [
 	{ pathname: "/", priority: "1.0000" },
 	{ pathname: "/docs/introduction", priority: "0.8000" },
 	{ pathname: "/docs/installation", priority: "0.8000" },
 	{ pathname: "/docs/usage", priority: "0.8000" },
 	{ pathname: "/docs/skills", priority: "0.8000" },
+	{ pathname: "/other-projects", priority: "0.8000", includeLastModified: false },
 	{ pathname: "/llms.txt", priority: "0.8000" },
 	...blockCategories.map((category) => ({
 		pathname: `/blocks/${category.slug}`,
@@ -23,9 +24,10 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages
 	.map(
-		({ pathname, priority }) => `  <url>
-    <loc>${new URL(pathname, siteUrl).href}</loc>
-    <lastmod>${lastModified}</lastmod>
+		({ pathname, priority, includeLastModified = true }) => `  <url>
+    <loc>${new URL(pathname, siteUrl).href}</loc>${
+		includeLastModified ? `\n    <lastmod>${lastModified}</lastmod>` : ""
+	}
     <priority>${priority}</priority>
   </url>`
 	)

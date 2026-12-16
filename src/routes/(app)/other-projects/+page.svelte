@@ -1,19 +1,111 @@
 <script lang="ts">
-	import { Github } from "#lib/components/svgs/index.js";
+	import { asset } from "$app/paths";
 	import { libraries, otherProjects, withProjectUtm } from "#lib/components/site/projects.js";
 	import { Badge } from "#lib/components/spell/badge/index.js";
+	import { Github } from "#lib/components/svgs/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
 	import * as Card from "#lib/components/ui/card/index.js";
 	import { FaviconLink } from "#lib/components/ui/favicon-link/index.js";
+	import { JsonLd, MetaTags } from "svelte-meta-tags";
 
 	const title = "Other projects";
-	const description = "Other projects built by Bhide Svelte.";
+	const siteName = "Svelte Efferd Blocks";
+	const siteUrl = "https://sv-efferd.pages.dev/";
+	const canonical = new URL("other-projects", siteUrl).href;
+	const seoTitle = "Svelte Projects and Libraries by Bhide Svelte";
+	const description =
+		"Browse Bhide Svelte's projects and libraries for Svelte 5, from animated components and landing page blocks to AI chat UI, data tables, and streaming Markdown.";
+	const keywords = [
+		"Bhide Svelte",
+		"Svelte projects",
+		"Svelte libraries",
+		"Svelte 5 components",
+		"Svelte animations",
+		"Svelte marketing blocks",
+		"Svelte landing page components",
+		"Svelte AI chat components",
+		"Svelte particle effects",
+		"Svelte data table components",
+		"Svelte 3D globes",
+		"Svelte dot-matrix loaders",
+		"Svelte drawing toolbar",
+		"Svelte streaming Markdown",
+		"Svelte Drawesome",
+		"@sv-pierre/words"
+	] as const;
+	const socialImage = {
+		url: new URL(asset("og.png"), siteUrl).href,
+		alt: "Svelte Efferd Blocks preview",
+		width: 1200,
+		height: 630,
+		type: "image/png"
+	};
+	const projects = [...otherProjects, ...libraries];
+	const schema = {
+		"@type": "CollectionPage",
+		"@id": `${canonical}#webpage`,
+		url: canonical,
+		name: seoTitle,
+		description,
+		inLanguage: "en",
+		isPartOf: { "@id": `${siteUrl}#website` },
+		about: {
+			"@type": "Person",
+			name: "Bhide Svelte",
+			url: "https://bhide.dev"
+		},
+		breadcrumb: {
+			"@type": "BreadcrumbList",
+			itemListElement: [
+				{ "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+				{ "@type": "ListItem", position: 2, name: title, item: canonical }
+			]
+		},
+		mainEntity: {
+			"@type": "ItemList",
+			name: "Svelte projects and libraries",
+			numberOfItems: projects.length,
+			itemListElement: projects.map((project, index) => ({
+				"@type": "ListItem",
+				position: index + 1,
+				item: {
+					"@type": "SoftwareSourceCode",
+					"@id": `${canonical}#${project.slug}`,
+					name: project.title,
+					description: project.description,
+					url: project.url ?? project.github,
+					codeRepository: project.github
+				}
+			}))
+		}
+	};
 </script>
 
-<svelte:head>
-	<title>{title} | Svelte Efferd Blocks</title>
-	<meta name="description" content={description} />
-</svelte:head>
+<MetaTags
+	title={seoTitle}
+	{description}
+	{keywords}
+	{canonical}
+	openGraph={{
+		type: "website",
+		title: seoTitle,
+		description,
+		url: canonical,
+		siteName,
+		locale: "en_US",
+		images: [socialImage]
+	}}
+	twitter={{
+		cardType: "summary_large_image",
+		title: seoTitle,
+		description,
+		image: socialImage.url,
+		imageAlt: socialImage.alt,
+		site: "@Sikandar_Bhide",
+		creator: "@Sikandar_Bhide"
+	}}
+/>
+<JsonLd {schema} />
 
 <main class="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
 	<header class="text-center">
@@ -28,7 +120,7 @@
 		<h2 id="projects-heading" class="sr-only">Projects</h2>
 		<div class="grid gap-3 sm:grid-cols-2">
 			{#each otherProjects as project (project.slug)}
-				<Card.Root size="sm" class="gap-3 shadow-none">
+				<Card.Root id={project.slug} size="sm" class="gap-3 shadow-none">
 					<Card.Header>
 						<Card.Title>
 							<h3>{project.title}</h3>
@@ -75,7 +167,7 @@
 
 		<div class="mt-5 grid gap-3 sm:grid-cols-2">
 			{#each libraries as library (library.slug)}
-				<Card.Root size="sm" class="gap-3 shadow-none">
+				<Card.Root id={library.slug} size="sm" class="gap-3 shadow-none">
 					<Card.Header>
 						<Card.Title>
 							<h3>{library.title}</h3>
