@@ -89,7 +89,6 @@ More Svelte projects by [Bhide Svelte](https://bhide.dev):
 
 ## Libraries
 
-- [Svelte Agentation](https://sv-agentation.com/) (`sv-agentation`) - Add notes to a page and send them to AI coding agents. [GitHub](https://github.com/SikandarJODD/sv-agentation)
 - Svelte Drawesome (`sv-drawesome`) - Add a drawing toolbar to a Svelte 5 app. [GitHub](https://github.com/SikandarJODD/sv-drawesome)
 - [Svelte Pierre Words](https://sv-pierre.pages.dev/) (`@sv-pierre/words`) - Render static or streaming Markdown in Svelte. [GitHub](https://github.com/SikandarJODD/sv-pierre)
 

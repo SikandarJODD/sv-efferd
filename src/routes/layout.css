@@ -7,6 +7,9 @@
 @import "shadcn-svelte/tailwind.css";
 @import "@fontsource-variable/inter";
 
+/* The root layout imports this stylesheet and contains no utility classes. */
+@source not "./+layout.svelte";
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
