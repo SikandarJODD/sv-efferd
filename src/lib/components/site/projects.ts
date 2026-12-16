@@ -85,14 +85,6 @@ export const otherProjects: OtherProject[] = [
 
 export const libraries: Library[] = [
 	{
-		title: "Svelte Agentation",
-		description: "Add notes to a page and send them to AI coding agents.",
-		url: "https://sv-agentation.com/",
-		github: "https://github.com/SikandarJODD/sv-agentation",
-		slug: "svelte-agentation",
-		badges: ["sv-agentation", "Visual feedback", "Svelte 5"]
-	},
-	{
 		title: "Svelte Drawesome",
 		description: "Add a drawing toolbar to a Svelte 5 app.",
 		github: "https://github.com/SikandarJODD/sv-drawesome",

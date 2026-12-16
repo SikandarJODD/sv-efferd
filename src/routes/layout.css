@@ -1,11 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/geist-mono";
-@import "@fontsource-variable/geist";
+/* @import "@fontsource-variable/geist"; */
 @import "@fontsource-variable/shantell-sans";
 @import "../lib/styles/neat-annotations.css";
 @import "shadcn-svelte/tailwind.css";
 @import "@fontsource-variable/inter";
+
+/* The root layout imports this stylesheet and contains no utility classes. */
+@source not "./+layout.svelte";
 
 @custom-variant dark (&:is(.dark *));
 
