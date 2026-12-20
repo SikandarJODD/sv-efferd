@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { asset } from "$app/paths";
-	import { libraries, otherProjects, withProjectUtm } from "#lib/components/site/projects.js";
+	import {
+		libraries,
+		otherProjects,
+		withProjectUtm,
+		type OtherProject
+	} from "#lib/components/site/projects.js";
 	import { Badge } from "#lib/components/spell/badge/index.js";
 	import { Github } from "#lib/components/svgs/index.js";
 	import { Button } from "#lib/components/ui/button/index.js";
@@ -40,7 +45,20 @@
 		height: 630,
 		type: "image/png"
 	};
-	const projects = [...otherProjects, ...libraries];
+	const projectCards: (OtherProject & { isNew?: boolean })[] = [
+		{
+			title: "Svelte Form Builder",
+			description:
+				"Drag and drop fields to build a form. Generate shadcn-svelte code for SvelteKit remote functions, SPAs, or Superforms, with your choice of validation schema.",
+			url: "https://forms.bhide.dev",
+			github: "https://github.com/SikandarJODD/form-builder",
+			slug: "svelte-form-builder",
+			badges: ["Zod", "Valibot", "ArkType"],
+			isNew: true
+		},
+		...otherProjects
+	];
+	const projects = [...projectCards, ...libraries];
 	const schema = {
 		"@type": "CollectionPage",
 		"@id": `${canonical}#webpage`,
@@ -119,11 +137,14 @@
 	<section class="mt-10" aria-labelledby="projects-heading">
 		<h2 id="projects-heading" class="sr-only">Projects</h2>
 		<div class="grid gap-3 sm:grid-cols-2">
-			{#each otherProjects as project (project.slug)}
+			{#each projectCards as project (project.slug)}
 				<Card.Root id={project.slug} size="sm" class="gap-3 shadow-none">
 					<Card.Header>
-						<Card.Title>
+						<Card.Title class="flex flex-wrap items-center gap-2">
 							<h3>{project.title}</h3>
+							{#if project.isNew}
+								<Badge variant="emerald" size="sm">New</Badge>
+							{/if}
 						</Card.Title>
 						<Card.Description>{project.description}</Card.Description>
 					</Card.Header>

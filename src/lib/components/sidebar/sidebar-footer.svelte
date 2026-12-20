@@ -2,10 +2,11 @@
 	import BhideSvelteCard from "./bhide-svelte-card.svelte";
 	import * as Sidebar from "#lib/components/ui/sidebar/index.js";
 	import { X as XLogo } from "#lib/components/svgs/index.js";
+	import CoreloadSponsorFrame from "../site/sponsors/coreload/coreload-sponsor-frame.svelte";
 </script>
 
-<Sidebar.Footer class="p-1">
-	<a
+<Sidebar.Footer class="gap-1 p-0.5">
+	<!-- <a
 		href="https://x.com/Sikandar_Bhide"
 		target="_blank"
 		rel="noreferrer"
@@ -20,6 +21,7 @@
 				>DM me on X <span aria-hidden="true">→</span></span
 			>
 		</span>
-	</a>
+	</a> -->
+	<CoreloadSponsorFrame />
 	<BhideSvelteCard />
 </Sidebar.Footer>

@@ -17,7 +17,7 @@
 	/>
 </svelte:head>
 
-<Sidebar.Provider style="--sidebar-width: 13rem;" bind:open={sidebarOpen}>
+<Sidebar.Provider style="--sidebar-width: 15rem;" bind:open={sidebarOpen}>
 	<SiteSidebar />
 	<Sidebar.Inset
 		id="main"
