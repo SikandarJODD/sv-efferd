@@ -3,25 +3,25 @@
 
 	const coreloadFrameVariants = tv({
 		slots: {
-			card: "group block w-full rounded-2xl font-mono text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/65",
-			frame: "border transition-colors",
+			card: "group/coreload-sponsor block w-full rounded-xl! font-mono text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/65",
+			frame: "rounded-2xl border transition-colors [corner-shape:superellipse(1.2)]",
 			panel: "p-2.5",
 			accent: ""
 		},
 		variants: {
 			variant: {
 				strong: {
-					frame: "border-[#f2c4af] bg-[#fce5da] group-hover:border-[#ba5f3c] dark:border-[#53362b] dark:bg-[#30201a] dark:group-hover:border-[#b4755c]",
+					frame: "rounded-lg border-[#f2c4af] bg-[#fce5da] group-hover/coreload-sponsor:border-[#ba5f3c] dark:border-[#53362b] dark:bg-[#30201a] dark:group-hover/coreload-sponsor:border-[#b4755c]",
 					panel: "border-[#f2c4af] bg-[#fff3eb] dark:border-[#53362b] dark:bg-[#211714]",
 					accent: "text-[#a63713] dark:text-[#ff9268]"
 				},
 				soft: {
-					frame: "border-[#eadbd2] bg-[#faf0ea] group-hover:border-[#c68b73] dark:border-[#3b2e29] dark:bg-[#241d1a] dark:group-hover:border-[#975e49]",
-					panel: "border-[#eadbd2] bg-[#fffbf9] dark:border-[#3b2e29] dark:bg-[#191615]",
+					frame: "border-[#eadbd2] bg-[#faf0ea] p-0.5 group-hover/coreload-sponsor:border-[#c68b73] dark:border-[#3b2e29] dark:bg-[#241d1a] dark:group-hover/coreload-sponsor:border-[#975e49]",
+					panel: "rounded-xl border-[#eadbd2] bg-[#fffbf9] [corner-shape:superellipse(1.2)] dark:border-[#3b2e29] dark:bg-[#191615]",
 					accent: "text-[#a34122] dark:text-[#ff7f4d]"
 				},
 				monochrome: {
-					frame: "border-border bg-muted/80 group-hover:border-foreground/30",
+					frame: "border-border bg-muted/80 group-hover/coreload-sponsor:border-foreground/30",
 					panel: "border-border bg-card",
 					accent: "text-foreground"
 				}
@@ -67,8 +67,8 @@
 					></span
 				>
 			</span>
-			<span class="mt-2 block text-sm leading-snug font-medium">
-				<span class={styles.accent()}>2× faster CI.</span> Up to 14× cheaper than
+			<span class="mt-2 block text-[13px] leading-snug font-medium text-balance">
+				<span class={styles.accent()}>2× faster CI.</span> <br /> Up to 14× cheaper than
 				<span class="block">GitHub.</span>
 			</span>
 			<span class="absolute right-1 bottom-1">
@@ -88,7 +88,7 @@
 				</span>
 			</span>
 		</Frame.Panel>
-		<Frame.Footer class="px-3 py-2">
+		<Frame.Footer class="px-3 py-1.5">
 			<span class="block text-xs leading-snug font-semibold">#1 on RunnersBench</span>
 			<span class="mt-1 block text-xs leading-snug text-muted-foreground">
 				<span class={cn("font-medium", styles.accent())}>Linux x64</span> · fastest &amp; lowest

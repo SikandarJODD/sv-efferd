@@ -5,7 +5,7 @@
 	import CoreloadSponsorFrame from "../site/sponsors/coreload/coreload-sponsor-frame.svelte";
 </script>
 
-<Sidebar.Footer class="p-1">
+<Sidebar.Footer class="gap-1 p-0.5">
 	<!-- <a
 		href="https://x.com/Sikandar_Bhide"
 		target="_blank"
