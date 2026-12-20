@@ -16,7 +16,7 @@
 	</div>
 
 	<div
-		class="relative mx-auto grid max-w-7xl grid-cols-1 px-4 sm:px-6 md:grid-cols-6 lg:px-8 lg:py-12"
+		class="relative mx-auto grid max-w-7xl grid-cols-1 px-4 py-12 sm:px-6 md:grid-cols-6 lg:px-8 lg:py-12"
 	>
 		<div class="max-w-2xl text-left md:col-span-4 lg:max-w-3xl">
 			<h1
