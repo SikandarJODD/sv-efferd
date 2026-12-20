@@ -1,11 +1,14 @@
 <script lang="ts">
+	import { MediaQuery } from "svelte/reactivity";
 	import BhideSvelteCard from "./bhide-svelte-card.svelte";
 	import * as Sidebar from "#lib/components/ui/sidebar/index.js";
 	import { X as XLogo } from "#lib/components/svgs/index.js";
 	import CoreloadSponsorFrame from "../site/sponsors/coreload/coreload-sponsor-frame.svelte";
+
+	const showSponsor = new MediaQuery("(width > 1000px)");
 </script>
 
-<Sidebar.Footer class="gap-1 p-0.5">
+<Sidebar.Footer class="gap-1 p-1 md:p-0.5">
 	<!-- <a
 		href="https://x.com/Sikandar_Bhide"
 		target="_blank"
@@ -22,6 +25,8 @@
 			>
 		</span>
 	</a> -->
-	<CoreloadSponsorFrame />
+	{#if showSponsor.current}
+		<CoreloadSponsorFrame />
+	{/if}
 	<BhideSvelteCard />
 </Sidebar.Footer>
