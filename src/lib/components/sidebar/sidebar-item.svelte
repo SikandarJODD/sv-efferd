@@ -8,11 +8,24 @@
 
 	let { item }: { item: SidebarNavItem } = $props();
 
+	const sidebar = Sidebar.useSidebar();
 	let isActive = $derived(page.url.pathname === item.href);
+
+	function closeMobileSidebar(event: MouseEvent) {
+		if (
+			sidebar.isMobile &&
+			!event.metaKey &&
+			!event.ctrlKey &&
+			!event.shiftKey &&
+			!event.altKey
+		) {
+			sidebar.setOpenMobile(false);
+		}
+	}
 </script>
 
 <Sidebar.MenuItem>
-	<Sidebar.MenuButton class="text-[13px]!" {isActive}>
+	<Sidebar.MenuButton class="text-[13px]!" {isActive} onclick={closeMobileSidebar}>
 		{#snippet child({ props })}
 			<a
 				href={item.href}
