@@ -59,7 +59,7 @@
 		{label}</Sidebar.GroupLabel
 	>
 	<Sidebar.GroupContent>
-		<Sidebar.Menu class="gap-0.5">
+		<Sidebar.Menu class="gap-0">
 			{#each items as item (item.href)}
 				<SidebarItem {item} />
 			{/each}
