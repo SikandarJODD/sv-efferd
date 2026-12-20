@@ -18,7 +18,7 @@
 	);
 </script>
 
-<div class="relative px-5 py-5 sm:px-6 sm:py-4 lg:px-5">
+<div class="relative px-5 py-5 sm:px-6 sm:pt-6 sm:pb-4 lg:px-5">
 	<div class="relative max-w-2xl">
 		<div class="flex flex-wrap items-end gap-x-2 gap-y-1">
 			<h2 class="text-xl font-medium tracking-tight text-foreground sm:text-xl">

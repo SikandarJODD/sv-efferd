@@ -84,7 +84,7 @@
 	);
 </script>
 
-<section {id} class="group mb-10 scroll-mt-10">
+<section {id} class="group mb-4 scroll-mt-10">
 	<div class="relative">
 		<PreviewHeading {title} {description} url={blockUrl} />
 		<PreviewToolbar
