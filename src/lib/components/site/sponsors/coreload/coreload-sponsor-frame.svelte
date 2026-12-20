@@ -5,7 +5,7 @@
 		slots: {
 			card: "group block w-full rounded-2xl font-mono text-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/65",
 			frame: "border transition-colors",
-			panel: "p-3",
+			panel: "p-2.5",
 			accent: ""
 		},
 		variants: {
@@ -50,6 +50,7 @@
 	rel="sponsored"
 	data-s-event="sponsored:coreload"
 	class={cn(styles.card(), className)}
+	target="_blank"
 >
 	<Frame.Root class={styles.frame()}>
 		<Frame.Panel class={styles.panel()}>

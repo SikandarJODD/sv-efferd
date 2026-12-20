@@ -16,11 +16,11 @@ export const getStartedItems = [
 	{ title: "Usage", href: "/docs/usage" },
 	{ title: "Other Projects", href: "/other-projects" },
 	{ title: "Skills", href: "/docs/skills", badge: "new" },
-	{ title: "llms.txt", href: "/llms.txt", badge: "new" },
-	{
-		title: "GitHub",
-		href: "https://github.com/SikandarJODD/sv-efferd",
-		icon: Github,
-		external: true
-	}
+	{ title: "llms.txt", href: "/llms.txt", badge: "new" }
+	// {
+	// 	title: "GitHub",
+	// 	href: "https://github.com/SikandarJODD/sv-efferd",
+	// 	icon: Github,
+	// 	external: true
+	// }
 ] as const satisfies readonly SidebarNavItem[];
